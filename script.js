@@ -17,68 +17,81 @@ document.addEventListener('DOMContentLoaded', () => {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (preloader) {
-    document.body.classList.add('is-loading');
+    let introSeen = false;
+    try {
+      introSeen = sessionStorage.getItem('rg_intro_seen') === '1';
+    } catch {}
 
-    const statusSteps = [
-      { pct: 0, text: 'INITIALIZING DROP SEQUENCE' },
-      { pct: 35, text: 'CALIBRATING HUD' },
-      { pct: 70, text: 'ENTERING BATTLEGROUNDS' },
-      { pct: 95, text: 'READY TO DROP' }
-    ];
+    if (introSeen || document.documentElement.classList.contains('skip-preloader')) {
+      preloader.remove();
+      document.body.classList.remove('is-loading');
+    } else {
+      try {
+        sessionStorage.setItem('rg_intro_seen', '1');
+      } catch {}
+      document.body.classList.add('is-loading');
 
-    let finished = false;
-    let rafId = null;
-    const duration = 2900; // ~2 smooth loops of the 1.44s clip-1.mp4
-    const startTime = performance.now();
+      const statusSteps = [
+        { pct: 0, text: 'INITIALIZING DROP SEQUENCE' },
+        { pct: 35, text: 'CALIBRATING HUD' },
+        { pct: 70, text: 'ENTERING BATTLEGROUNDS' },
+        { pct: 95, text: 'READY TO DROP' }
+      ];
 
-    const finishPreloader = () => {
-      if (finished) return;
-      finished = true;
-      if (rafId) cancelAnimationFrame(rafId);
-      if (preloaderBar) preloaderBar.style.width = '100%';
-      if (preloaderPct) preloaderPct.textContent = '100%';
-      if (preloaderStatus) preloaderStatus.textContent = 'READY TO DROP';
+      let finished = false;
+      let rafId = null;
+      const duration = 2900; // ~2 smooth loops of the 1.44s clip-1.mp4
+      const startTime = performance.now();
 
-      setTimeout(() => {
-        preloader.classList.add('is-done');
-        document.body.classList.remove('is-loading');
-        if (preloaderVideo) {
-          try { preloaderVideo.pause(); } catch {}
+      const finishPreloader = () => {
+        if (finished) return;
+        finished = true;
+        if (rafId) cancelAnimationFrame(rafId);
+        if (preloaderBar) preloaderBar.style.width = '100%';
+        if (preloaderPct) preloaderPct.textContent = '100%';
+        if (preloaderStatus) preloaderStatus.textContent = 'READY TO DROP';
+
+        setTimeout(() => {
+          preloader.classList.add('is-done');
+          document.body.classList.remove('is-loading');
+          if (preloaderVideo) {
+            try { preloaderVideo.pause(); } catch {}
+          }
+          setTimeout(() => preloader.remove(), 650);
+        }, 240);
+      };
+
+      const tick = (now) => {
+        if (finished) return;
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        // Smooth ease-in-out curve for cinematic feel
+        const eased = progress < 0.5
+          ? 2 * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+        const pct = Math.round(eased * 100);
+
+        if (preloaderBar) preloaderBar.style.width = `${pct}%`;
+        if (preloaderPct) preloaderPct.textContent = `${pct}%`;
+
+        const step = [...statusSteps].reverse().find((s) => pct >= s.pct);
+        if (step && preloaderStatus) preloaderStatus.textContent = step.text;
+
+        if (progress >= 1) {
+          finishPreloader();
+          return;
         }
-        setTimeout(() => preloader.remove(), 650);
-      }, 240);
-    };
+        rafId = requestAnimationFrame(tick);
+      };
 
-    const tick = (now) => {
-      if (finished) return;
-      const elapsed = now - startTime;
-      const progress = Math.min(1, elapsed / duration);
-      // Smooth ease-in-out curve for cinematic feel
-      const eased = progress < 0.5
-        ? 2 * progress * progress
-        : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-      const pct = Math.round(eased * 100);
-
-      if (preloaderBar) preloaderBar.style.width = `${pct}%`;
-      if (preloaderPct) preloaderPct.textContent = `${pct}%`;
-
-      const step = [...statusSteps].reverse().find((s) => pct >= s.pct);
-      if (step && preloaderStatus) preloaderStatus.textContent = step.text;
-
-      if (progress >= 1) {
-        finishPreloader();
-        return;
+      if (preloaderVideo) {
+        preloaderVideo.play().catch(() => {
+          // Progress animation continues seamlessly even if autoplay is blocked
+        });
       }
+
       rafId = requestAnimationFrame(tick);
-    };
-
-    if (preloaderVideo) {
-      preloaderVideo.play().catch(() => {
-        // Progress animation continues seamlessly even if autoplay is blocked
-      });
     }
-
-    rafId = requestAnimationFrame(tick);
   }
 
   const header = document.getElementById('siteHeader');

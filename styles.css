@@ -109,6 +109,10 @@ ul {
 /* =========================================================
    PRELOADER / TACTICAL LOADING SCREEN
    ========================================================= */
+html.skip-preloader .preloader {
+  display: none !important;
+}
+
 body.is-loading {
   overflow: hidden;
 }

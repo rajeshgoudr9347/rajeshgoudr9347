@@ -53,6 +53,13 @@
   </script>
 
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    try {
+      if (sessionStorage.getItem('rg_intro_seen') === '1') {
+        document.documentElement.classList.add('skip-preloader');
+      }
+    } catch (e) {}
+  </script>
 </head>
 
 <body>
