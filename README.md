@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Custom Looping Animated BGMI Header Banner -->
-<img src="./assets/header.svg" alt="Rajesh Goud - Gamer | Developer | Tech Enthusiast" width="100%" />
+<img src="./assets/header.svg" alt="Rajesh Arjun Gound - Gamer | Developer | Tech Enthusiast" width="100%" />
 
 <!-- Animated Typing Tagline -->
 <a href="https://github.com/rajeshgoudr9347">
@@ -23,7 +23,7 @@
 
 ## `01 // ABOUT ME`
 
-I'm **Rajesh Goud**, a passionate software developer, creative problem-solver, and dedicated **BGMI (Battlegrounds Mobile India)** enthusiast who loves turning ideas into sleek, responsive digital products.
+I'm **Rajesh Arjun Gound**, a passionate software developer, creative problem-solver, and dedicated **BGMI (Battlegrounds Mobile India)** enthusiast who loves turning ideas into sleek, responsive digital products.
 
 - 🔭 **Focus:** Web development, programming fundamentals, and database-driven applications
 - 🎯 **Mindset:** Calm under pressure, analytical problem-solving, and strong team synergy
@@ -79,7 +79,7 @@ I'm **Rajesh Goud**, a passionate software developer, creative problem-solver, a
 ## `05 // GITHUB RECORD`
 
 <div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=rajeshgoudr9347&show_icons=true&theme=tokyonight&bg_color=060A13&title_color=F5B942&icon_color=FFD778&text_color=E2E8F0&border_color=1E293B&hide_border=false" alt="Rajesh Goud GitHub Stats" height="165" />
+  <img src="https://github-readme-stats.vercel.app/api?username=rajeshgoudr9347&show_icons=true&theme=tokyonight&bg_color=060A13&title_color=F5B942&icon_color=FFD778&text_color=E2E8F0&border_color=1E293B&hide_border=false" alt="Rajesh Arjun Gound GitHub Stats" height="165" />
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=rajeshgoudr9347&layout=compact&theme=tokyonight&bg_color=060A13&title_color=F5B942&text_color=E2E8F0&border_color=1E293B&hide_border=false" alt="Top Languages" height="165" />
 </div>
 
@@ -94,8 +94,8 @@ I'm **Rajesh Goud**, a passionate software developer, creative problem-solver, a
 ## `06 // COMMS CHANNEL`
 
 <p align="center">
-  <a href="mailto:goudr9347@gmail.com"><img src="https://img.shields.io/badge/Email-goudr9347%40gmail.com-F5B942?style=for-the-badge&logo=gmail&logoColor=060A13" alt="Email Rajesh Goud" /></a>
-  <a href="https://www.linkedin.com/in/rajesh-goud-123767388/"><img src="https://img.shields.io/badge/LinkedIn-Rajesh%20Goud-0B1221?style=for-the-badge&logo=linkedin&logoColor=F5B942" alt="LinkedIn Profile" /></a>
+  <a href="mailto:goudr9347@gmail.com"><img src="https://img.shields.io/badge/Email-goudr9347%40gmail.com-F5B942?style=for-the-badge&logo=gmail&logoColor=060A13" alt="Email Rajesh Arjun Gound" /></a>
+  <a href="https://www.linkedin.com/in/rajesh-goud-123767388/"><img src="https://img.shields.io/badge/LinkedIn-Rajesh%20Arjun%20Gound-0B1221?style=for-the-badge&logo=linkedin&logoColor=F5B942" alt="LinkedIn Profile" /></a>
   <a href="https://github.com/rajeshgoudr9347"><img src="https://img.shields.io/badge/GitHub-rajeshgoudr9347-0B1221?style=for-the-badge&logo=github&logoColor=F5B942" alt="GitHub Profile" /></a>
 </p>
 

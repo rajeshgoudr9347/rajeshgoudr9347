@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Rajesh Goud - Gamer | Developer | Tech Enthusiast">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Rajesh Arjun Gound - Gamer | Developer | Tech Enthusiast">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#04070E" />
@@ -32,8 +32,8 @@
     .title {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       font-weight: 800;
-      font-size: 62px;
-      letter-spacing: 5px;
+      font-size: 52px;
+      letter-spacing: 3.5px;
       fill: #F8FAFC;
     }
     .gold {
@@ -140,7 +140,7 @@
     <circle class="status-dot" cx="18" cy="68" r="4.5" fill="#F5B942" />
     <text x="34" y="73" class="mono">DROP ZONE ACTIVE // DEV</text>
 
-    <text x="0" y="160" class="title">RAJESH <tspan class="gold">GOUD</tspan></text>
+    <text x="0" y="158" class="title">RAJESH ARJUN <tspan class="gold">GOUND</tspan></text>
     <text x="2" y="200" class="sub">GAMER <tspan fill="#F5B942">|</tspan> DEVELOPER <tspan fill="#F5B942">|</tspan> TECH ENTHUSIAST</text>
 
     <!-- Looping Loading Bar -->
