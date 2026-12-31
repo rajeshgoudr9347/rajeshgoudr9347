@@ -17,12 +17,12 @@
   <meta property="og:description"
     content="A premium developer portfolio infused with a cinematic BGMI battle royale aesthetic. Explore projects, technical skills, and gaming profile." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/hero-aerial.jpg" />
+  <meta property="og:image" content="assets/hero-4k.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Rajesh Arjun Gound — Gamer | Developer | Tech Enthusiast" />
   <meta name="twitter:description"
     content="Software developer portfolio with a cinematic BGMI battle royale aesthetic." />
-  <meta name="twitter:image" content="assets/hero-aerial.jpg" />
+  <meta name="twitter:image" content="assets/hero-4k.jpg" />
 
   <!-- Favicon (inline SVG tactical emblem) -->
   <link rel="icon" type="image/svg+xml"
@@ -63,39 +63,43 @@
 </head>
 
 <body>
-  <!-- Cinematic Full-Screen BGMI Video Loading Screen -->
+  <!-- Cinematic Full-Screen Ultra-HD BGMI Loading Screen (shown once per session) -->
   <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading portfolio">
-    <video class="preloader-clip" id="preloaderVideo" src="assets/clip-1.mp4" muted autoplay loop playsinline
-      preload="auto" poster="assets/hero-aerial.jpg"></video>
+    <img class="preloader-bg" src="assets/battle-royale-drop.jpg" alt="" aria-hidden="true" fetchpriority="high" />
     <div class="preloader-backdrop-tint" aria-hidden="true"></div>
     <div class="preloader-scanline" aria-hidden="true"></div>
     <div class="preloader-grid" aria-hidden="true"></div>
 
-    <div class="preloader-hud">
-      <div class="preloader-brand">
-        <div class="preloader-emblem" aria-hidden="true">
-          <span class="preloader-ring"></span>
-          <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
-            <polygon points="32,4 57,18 57,46 32,60 7,46 7,18" stroke="#F5B942" stroke-width="2"
-              fill="rgba(6,10,19,0.82)" />
-            <text x="32" y="39" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700"
-              font-size="20" fill="#F8FAFC" letter-spacing="1">RG</text>
-          </svg>
-        </div>
-        <div>
-          <p class="preloader-kicker">DROP ZONE // LOADING</p>
-          <h2 class="preloader-title">RAJESH ARJUN <span class="gold-text">GOUND</span></h2>
-        </div>
+    <!-- Corner HUD Brackets -->
+    <div class="preloader-corners" aria-hidden="true">
+      <span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span>
+    </div>
+
+    <div class="preloader-center">
+      <div class="preloader-reticle" aria-hidden="true">
+        <span class="preloader-ring outer"></span>
+        <span class="preloader-ring mid"></span>
+        <span class="preloader-ring inner"></span>
+        <svg viewBox="0 0 84 84" width="84" height="84" fill="none">
+          <polygon points="42,5 74,23.5 74,60.5 42,79 10,60.5 10,23.5" stroke="#F5B942" stroke-width="2.2" fill="rgba(6,10,19,0.78)"/>
+          <polygon points="42,13 67,27.5 67,56.5 42,71 17,56.5 17,27.5" stroke="rgba(255,215,120,0.32)" stroke-width="1"/>
+          <text x="42" y="51" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="26" fill="#F8FAFC" letter-spacing="1.5">RG</text>
+        </svg>
       </div>
 
-      <div class="preloader-bar-wrap">
-        <div class="preloader-bar" id="preloaderBar"></div>
-      </div>
+      <p class="preloader-kicker">DROP ZONE // ENTERING</p>
+      <h2 class="preloader-title">RAJESH ARJUN <span class="gold-text">GOUND</span></h2>
+      <p class="preloader-sub">GAMER &middot; DEVELOPER &middot; TECH ENTHUSIAST</p>
 
-      <div class="preloader-meta">
-        <span id="preloaderStatus">INITIALIZING DROP SEQUENCE</span>
-        <span class="preloader-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span id="preloaderPct">0%</span>
+      <div class="preloader-hud-bar">
+        <div class="preloader-bar-wrap">
+          <div class="preloader-bar" id="preloaderBar"></div>
+        </div>
+        <div class="preloader-meta">
+          <span id="preloaderStatus">INITIALIZING DROP SEQUENCE</span>
+          <span class="preloader-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="preloaderPct">0%</span>
+        </div>
       </div>
     </div>
   </div>
@@ -149,7 +153,7 @@
     <section class="hero" id="home" aria-label="Hero Introduction">
       <!-- Layered Cinematic Background -->
       <div class="hero-media" aria-hidden="true">
-        <img src="assets/hero-aerial.jpg" alt="" class="hero-bg-img" fetchpriority="high" />
+        <img src="assets/hero-4k.jpg" alt="" class="hero-bg-img" fetchpriority="high" />
         <div class="hero-gradient-overlay"></div>
         <div class="hero-grid-overlay"></div>
 

@@ -299,18 +299,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* -------------------------------------------------------
      7. Lightweight Ambient Floating Golden Ember Particles
+        HiDPI / 4K Retina-aware Canvas Scaling
   ------------------------------------------------------- */
   const canvas = document.getElementById('ambientCanvas');
   if (canvas && !prefersReduced) {
     const ctx = canvas.getContext('2d');
     let width = 0;
     let height = 0;
-    const count = window.innerWidth < 768 ? 22 : 38;
+    let dpr = 1;
+    const count = window.innerWidth < 768 ? 24 : 44;
     const particles = [];
 
     const resize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
     const initParticles = () => {
