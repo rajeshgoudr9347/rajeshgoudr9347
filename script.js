@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       let finished = false;
       let rafId = null;
-      const duration = 2900; // ~2 smooth loops of the 1.44s clip-1.mp4
+      const duration = 1000; // Crisp 1-second loading animation
       const startTime = performance.now();
 
       const finishPreloader = () => {
@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
             try { preloaderVideo.pause(); } catch {}
           }
           setTimeout(() => preloader.remove(), 650);
-        }, 240);
+        }, 80);
       };
 
       const tick = (now) => {
