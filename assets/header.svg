@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Rajesh Goud - Gamer | Developer | Tech Enthusiast">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04070E" />
+      <stop offset="55%" stop-color="#0A1326" />
+      <stop offset="100%" stop-color="#111B30" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFD778" />
+      <stop offset="50%" stop-color="#F5B942" />
+      <stop offset="100%" stop-color="#C98F1E" />
+    </linearGradient>
+    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F5B942" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFD778" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#F5B942" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="15%" cy="30%" r="48%">
+      <stop offset="0%" stop-color="#F5B942" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#04070E" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowRight" cx="85%" cy="55%" r="42%">
+      <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#04070E" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <style>
+    .title {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-weight: 800;
+      font-size: 62px;
+      letter-spacing: 5px;
+      fill: #F8FAFC;
+    }
+    .gold {
+      fill: url(#goldGrad);
+    }
+    .sub {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-weight: 600;
+      font-size: 20px;
+      letter-spacing: 4px;
+      fill: #CBD5E1;
+    }
+    .mono {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13px;
+      letter-spacing: 3px;
+      fill: #F5B942;
+    }
+    @keyframes sweep {
+      0% { transform: translateX(-300px); }
+      100% { transform: translateX(1500px); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; r: 4.5px; }
+      50% { opacity: 0.35; r: 7px; }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes drift1 {
+      0%, 100% { transform: translateY(0px); opacity: 0.55; }
+      50% { transform: translateY(-14px); opacity: 0.95; }
+    }
+    @keyframes drift2 {
+      0%, 100% { transform: translateY(0px); opacity: 0.4; }
+      50% { transform: translateY(12px); opacity: 0.85; }
+    }
+    @keyframes flight {
+      0% { transform: translate(-80px, 14px); opacity: 0; }
+      12% { opacity: 0.85; }
+      88% { opacity: 0.75; }
+      100% { transform: translate(1260px, -22px); opacity: 0; }
+    }
+    @keyframes barFill {
+      0% { width: 0px; }
+      60% { width: 320px; }
+      88% { width: 320px; }
+      100% { width: 0px; }
+    }
+    .scan-bar {
+      animation: sweep 4.5s linear infinite;
+    }
+    .status-dot {
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .radar-ring {
+      transform-origin: 1020px 150px;
+      animation: spin 6s linear infinite;
+    }
+    .radar-ring-rev {
+      transform-origin: 1020px 150px;
+      animation: spin 10s linear infinite reverse;
+    }
+    .p1 { animation: drift1 5s ease-in-out infinite; }
+    .p2 { animation: drift2 6.5s ease-in-out infinite; }
+    .p3 { animation: drift1 7.2s ease-in-out infinite; }
+    .plane { animation: flight 14s linear infinite; }
+    .load-fill { animation: barFill 5s ease-in-out infinite; }
+  </style>
+
+  <!-- Background Layers -->
+  <rect width="1200" height="300" rx="14" fill="url(#bgGrad)" />
+  <rect width="1200" height="300" rx="14" fill="url(#grid)" />
+  <rect width="1200" height="300" rx="14" fill="url(#glowLeft)" />
+  <rect width="1200" height="300" rx="14" fill="url(#glowRight)" />
+
+  <!-- Subtle Flight Path & Moving Aircraft -->
+  <path d="M -20 96 Q 420 26 860 72 T 1220 42" fill="none" stroke="#F5B942" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="6 9" />
+  <g class="plane" transform="translate(0, 68)">
+    <path d="M2 10 L14 8 L19 1 L22 1 L21 8 L34 7 L40 9.5 L34 12 L21 11 L22 18 L19 18 L14 11 L2 10 Z" fill="#F5B942" />
+  </g>
+
+  <!-- Sweeping Light Beam -->
+  <rect class="scan-bar" x="0" y="0" width="220" height="300" fill="url(#scanGrad)" />
+
+  <!-- Floating Embers -->
+  <circle class="p1" cx="220" cy="70" r="2.2" fill="#FFD778" />
+  <circle class="p2" cx="540" cy="238" r="2" fill="#F5B942" />
+  <circle class="p3" cx="760" cy="64" r="2.4" fill="#CBD5E1" />
+  <circle class="p1" cx="890" cy="224" r="1.8" fill="#FFD778" />
+  <circle class="p2" cx="1115" cy="92" r="2.2" fill="#F5B942" />
+
+  <!-- Outer Frame & Tactical Corner Brackets -->
+  <rect x="1" y="1" width="1198" height="298" rx="14" fill="none" stroke="#1E293B" stroke-width="1.5" />
+  <path d="M 18 46 L 18 18 L 46 18" fill="none" stroke="#F5B942" stroke-width="2.5" stroke-linecap="square" />
+  <path d="M 1154 18 L 1182 18 L 1182 46" fill="none" stroke="#F5B942" stroke-width="2.5" stroke-linecap="square" />
+  <path d="M 18 254 L 18 282 L 46 282" fill="none" stroke="#F5B942" stroke-width="2.5" stroke-linecap="square" />
+  <path d="M 1154 282 L 1182 282 L 1182 254" fill="none" stroke="#F5B942" stroke-width="2.5" stroke-linecap="square" />
+
+  <!-- Left Content -->
+  <g transform="translate(72, 0)">
+    <rect x="0" y="54" width="320" height="28" rx="14" fill="#0B1221" stroke="#F5B942" stroke-opacity="0.45" />
+    <circle class="status-dot" cx="18" cy="68" r="4.5" fill="#F5B942" />
+    <text x="34" y="73" class="mono">DROP ZONE ACTIVE // DEV</text>
+
+    <text x="0" y="160" class="title">RAJESH <tspan class="gold">GOUD</tspan></text>
+    <text x="2" y="200" class="sub">GAMER <tspan fill="#F5B942">|</tspan> DEVELOPER <tspan fill="#F5B942">|</tspan> TECH ENTHUSIAST</text>
+
+    <!-- Looping Loading Bar -->
+    <rect x="2" y="228" width="320" height="5" rx="3" fill="#1E293B" />
+    <rect class="load-fill" x="2" y="228" width="160" height="5" rx="3" fill="url(#goldGrad)" />
+    <text x="338" y="234" class="mono" font-size="11" fill="#94A3B8">ONLINE</text>
+  </g>
+
+  <!-- Right Animated Tactical Emblem / Radar -->
+  <g>
+    <circle cx="1020" cy="150" r="82" fill="#0B1221" fill-opacity="0.6" stroke="#1E293B" stroke-width="1.5" />
+    <circle class="radar-ring" cx="1020" cy="150" r="76" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-dasharray="90 380" stroke-linecap="round" />
+    <circle class="radar-ring-rev" cx="1020" cy="150" r="62" fill="none" stroke="#F5B942" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="32 40" />
+    <polygon points="1020,96 1066,123 1066,177 1020,204 974,177 974,123" fill="#060A13" stroke="#F5B942" stroke-width="2.2" />
+    <text x="1020" y="162" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-weight="800" font-size="34" fill="#F8FAFC" letter-spacing="2">RG</text>
+  </g>
+</svg>

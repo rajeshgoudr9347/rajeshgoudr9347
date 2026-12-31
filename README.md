@@ -1,7 +1,7 @@
 <div align="center">
 
-<!-- Header Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:060A13,55:0F1B33,100:F5B942&height=210&section=header&text=RAJESH%20GOUD&fontSize=56&fontColor=F8FAFC&fontAlignY=38&desc=Gamer%20%7C%20Developer%20%7C%20Tech%20Enthusiast&descSize=18&descColor=FFD778&descAlignY=62&animation=fadeIn" alt="Rajesh Goud - Gamer | Developer | Tech Enthusiast" width="100%" />
+<!-- Custom Looping Animated BGMI Header Banner -->
+<img src="./assets/header.svg" alt="Rajesh Goud - Gamer | Developer | Tech Enthusiast" width="100%" />
 
 <!-- Animated Typing Tagline -->
 <a href="https://github.com/rajeshgoudr9347">
