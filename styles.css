@@ -1920,10 +1920,10 @@ body.is-loading {
   color: var(--text-muted);
 }
 
-/* Clips Grid (user-uploaded videos) */
+/* Clips Grid (featured HD video) */
 .clips-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: 14px;
 }
 
