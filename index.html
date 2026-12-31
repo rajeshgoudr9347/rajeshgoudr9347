@@ -52,7 +52,11 @@
   }
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <!-- Preload critical hero & preloader visuals for instant first paint -->
+  <link rel="preload" as="image" href="assets/battle-royale-drop.webp" type="image/webp" />
+  <link rel="preload" as="image" href="assets/hero-4k.webp" type="image/webp" />
+
+  <link rel="stylesheet" href="styles.css?v=6" />
   <script>
     try {
       if (sessionStorage.getItem('rg_intro_seen_v2') === '1') {
@@ -65,8 +69,8 @@
 <body>
   <!-- Cinematic Full-Screen BGMI Video Loading Screen (4s, synced with background & hero) -->
   <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading portfolio">
-    <img class="preloader-bg" src="assets/battle-royale-drop.jpg" alt="" aria-hidden="true" fetchpriority="high" />
-    <video class="preloader-video" id="preloaderVideo" src="assets/clip-1.mp4" muted autoplay loop playsinline preload="auto"></video>
+    <img class="preloader-bg" src="assets/battle-royale-drop.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async" />
+    <video class="preloader-video" id="preloaderVideo" src="assets/clip-1.mp4" muted autoplay loop playsinline preload="metadata"></video>
     <div class="preloader-backdrop-tint" aria-hidden="true"></div>
     <div class="preloader-scanline" aria-hidden="true"></div>
     <div class="preloader-grid" aria-hidden="true"></div>
@@ -153,7 +157,7 @@
     <section class="hero" id="home" aria-label="Hero Introduction">
       <!-- Layered Cinematic Background -->
       <div class="hero-media" aria-hidden="true">
-        <img src="assets/hero-4k.jpg" alt="" class="hero-bg-img" fetchpriority="high" />
+        <img src="assets/hero-4k.webp" alt="" class="hero-bg-img" fetchpriority="high" decoding="async" />
         <div class="hero-gradient-overlay"></div>
         <div class="hero-grid-overlay"></div>
 
@@ -288,7 +292,7 @@
     <!-- ==================== ABOUT SECTION ==================== -->
     <section class="section about-section" id="about">
       <div class="section-bg-wrap" aria-hidden="true">
-        <img src="assets/tactical-mountains.jpg" alt="" class="section-bg-img" loading="lazy" />
+        <img src="assets/tactical-mountains.webp" alt="" class="section-bg-img" loading="lazy" decoding="async" />
         <div class="section-bg-overlay"></div>
       </div>
 
@@ -1016,7 +1020,7 @@
   <!-- Toast notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=5" defer></script>
+  <script src="script.js?v=6" defer></script>
 </body>
 
 </html>
