@@ -1,12 +1,8 @@
 <div align="center">
 
 <a href="https://rajeshgoudr9347.github.io/rajeshgoudr9347/">
-  <img src="./assets/intro.gif" alt="Rajesh Arjun Gound - Intro Animation" width="100%" />
+  <img src="./assets/intro.gif" alt="Rajesh Arjun Gound - Gamer | Developer | Tech Enthusiast" width="100%" />
 </a>
-
-<br/>
-
-<img src="./assets/header.svg" alt="Rajesh Arjun Gound - Gamer | Developer | Tech Enthusiast" width="100%" />
 
 <br/>
 
