@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       let finished = false;
       let rafId = null;
-      const duration = 1000; // Crisp 1-second loading animation
+      const duration = 4000; // 4-second full-screen clip-1.mp4 loading animation
       const startTime = performance.now();
 
       const finishPreloader = () => {

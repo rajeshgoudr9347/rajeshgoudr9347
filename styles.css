@@ -122,16 +122,21 @@ body.is-loading {
 .preloader {
   position: fixed;
   inset: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100svh;
   height: 100dvh;
   z-index: 2500;
   display: grid;
   place-items: center;
-  padding: clamp(20px, 4vw, 48px);
+  padding:
+    max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
   background: #04070e;
   overflow: hidden;
-  transition: opacity 0.65s var(--ease-out), visibility 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+  transition: opacity 0.6s var(--ease-out), visibility 0.6s var(--ease-out), transform 0.6s var(--ease-out);
 }
 
 .preloader.is-done {
@@ -216,7 +221,7 @@ body.is-loading {
   position: relative;
   z-index: 3;
   width: 100%;
-  max-width: 560px;
+  max-width: min(580px, 94vw);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -225,14 +230,16 @@ body.is-loading {
 
 .preloader-reticle {
   position: relative;
-  width: 148px;
-  height: 148px;
+  width: clamp(96px, 22vw, 148px);
+  height: clamp(96px, 22vw, 148px);
   display: grid;
   place-items: center;
-  margin-bottom: 24px;
+  margin-bottom: clamp(14px, 3vh, 24px);
 }
 
 .preloader-reticle svg {
+  width: 58%;
+  height: 58%;
   filter: drop-shadow(0 0 24px rgba(245, 185, 66, 0.42));
 }
 
@@ -264,34 +271,35 @@ body.is-loading {
 
 .preloader-kicker {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.24em;
+  font-size: clamp(0.62rem, 1.8vw, 0.72rem);
+  letter-spacing: clamp(0.14em, 0.4vw, 0.24em);
   color: var(--gold);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .preloader-title {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 4.4vw, 2.7rem);
+  font-size: clamp(1.38rem, 5.6vw, 2.75rem);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.05;
+  letter-spacing: clamp(0.04em, 0.3vw, 0.08em);
+  line-height: 1.08;
   text-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
+  word-wrap: break-word;
 }
 
 .preloader-sub {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
+  font-size: clamp(0.6rem, 1.7vw, 0.72rem);
+  letter-spacing: clamp(0.09em, 0.35vw, 0.18em);
   color: #cbd5e1;
-  margin-bottom: 26px;
+  margin-bottom: clamp(16px, 3vh, 26px);
 }
 
 .preloader-hud-bar {
   width: 100%;
-  max-width: 420px;
-  padding: 16px 20px;
+  max-width: min(440px, 100%);
+  padding: clamp(12px, 2.6vw, 16px) clamp(14px, 3vw, 20px);
   background: rgba(6, 10, 19, 0.74);
   border: 1px solid rgba(245, 185, 66, 0.32);
   border-radius: var(--radius-md);
@@ -373,11 +381,37 @@ body.is-loading {
 }
 
 @media (max-width: 640px) {
-  .preloader {
-    padding: 18px;
+  .preloader-corners span {
+    width: 18px;
+    height: 18px;
   }
-  .preloader-hud {
-    padding: 16px;
+  .preloader-meta {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 400px) {
+  .preloader-reticle {
+    width: 88px;
+    height: 88px;
+  }
+  .preloader-hud-bar {
+    padding: 12px;
+  }
+  .preloader-meta {
+    font-size: 0.58rem;
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .preloader-reticle {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 10px;
+  }
+  .preloader-sub {
+    margin-bottom: 12px;
   }
 }
 
