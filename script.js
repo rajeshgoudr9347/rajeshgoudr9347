@@ -17,91 +17,78 @@ document.addEventListener('DOMContentLoaded', () => {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (preloader) {
-    let introSeen = false;
-    try {
-      introSeen = sessionStorage.getItem('rg_intro_seen_v2') === '1';
-    } catch {}
+    document.body.classList.add('is-loading');
 
-    if (introSeen || document.documentElement.classList.contains('skip-preloader')) {
-      preloader.remove();
-      document.body.classList.remove('is-loading');
-    } else {
-      try {
-        sessionStorage.setItem('rg_intro_seen_v2', '1');
-      } catch {}
-      document.body.classList.add('is-loading');
+    const statusSteps = [
+      { pct: 0, text: 'INITIALIZING DROP SEQUENCE' },
+      { pct: 32, text: 'SYNCHRONIZING VISUALS' },
+      { pct: 68, text: 'ENTERING BATTLEGROUNDS' },
+      { pct: 94, text: 'READY TO DROP' }
+    ];
 
-      const statusSteps = [
-        { pct: 0, text: 'INITIALIZING DROP SEQUENCE' },
-        { pct: 32, text: 'SYNCHRONIZING VISUALS' },
-        { pct: 68, text: 'ENTERING BATTLEGROUNDS' },
-        { pct: 94, text: 'READY TO DROP' }
-      ];
+    let finished = false;
+    let rafId = null;
+    const duration = 4000; // 4-second synchronized clip-1.mp4 + backdrop intro
+    const startTime = performance.now();
 
-      let finished = false;
-      let rafId = null;
-      const duration = 4000; // 4-second synchronized clip-1.mp4 + backdrop intro
-      const startTime = performance.now();
+    const revealHeroSynced = () => {
+      document.querySelectorAll('#home .reveal').forEach((el) => {
+        el.classList.add('is-visible');
+      });
+    };
 
-      const revealHeroSynced = () => {
-        document.querySelectorAll('#home .reveal').forEach((el) => {
-          el.classList.add('is-visible');
-        });
-      };
+    const finishPreloader = () => {
+      if (finished) return;
+      finished = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      if (preloaderBar) preloaderBar.style.width = '100%';
+      if (preloaderPct) preloaderPct.textContent = '100%';
+      if (preloaderStatus) preloaderStatus.textContent = 'READY TO DROP';
 
-      const finishPreloader = () => {
-        if (finished) return;
-        finished = true;
-        if (rafId) cancelAnimationFrame(rafId);
-        if (preloaderBar) preloaderBar.style.width = '100%';
-        if (preloaderPct) preloaderPct.textContent = '100%';
-        if (preloaderStatus) preloaderStatus.textContent = 'READY TO DROP';
-
-        setTimeout(() => {
-          revealHeroSynced();
-          preloader.classList.add('is-done');
-          document.body.classList.remove('is-loading');
-          if (preloaderVideo) {
-            try { preloaderVideo.pause(); } catch {}
-          }
-          setTimeout(() => preloader.remove(), 650);
-        }, 80);
-      };
-
-      const tick = (now) => {
-        if (finished) return;
-        const elapsed = now - startTime;
-        const progress = Math.min(1, elapsed / duration);
-        const eased = progress < 0.5
-          ? 2 * progress * progress
-          : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-        const pct = Math.round(eased * 100);
-
-        if (preloaderBar) preloaderBar.style.width = `${pct}%`;
-        if (preloaderPct) preloaderPct.textContent = `${pct}%`;
-
-        const step = [...statusSteps].reverse().find((s) => pct >= s.pct);
-        if (step && preloaderStatus) preloaderStatus.textContent = step.text;
-
-        if (progress >= 1) {
-          finishPreloader();
-          return;
+      setTimeout(() => {
+        revealHeroSynced();
+        preloader.classList.add('is-done');
+        document.body.classList.remove('is-loading');
+        if (preloaderVideo) {
+          try { preloaderVideo.pause(); } catch {}
         }
-        rafId = requestAnimationFrame(tick);
-      };
+        setTimeout(() => preloader.remove(), 650);
+      }, 80);
+    };
 
-      if (preloaderVideo) {
-        const showVideo = () => preloaderVideo.classList.add('is-playing');
-        preloaderVideo.addEventListener('playing', showVideo, { once: true });
-        preloaderVideo.addEventListener('canplay', showVideo, { once: true });
-        preloaderVideo.currentTime = 0;
-        preloaderVideo.play().then(showVideo).catch(() => {
-          // Graceful fallback: crisp battle-royale-drop.jpg continues animating seamlessly
-        });
+    const tick = (now) => {
+      if (finished) return;
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      const eased = progress < 0.5
+        ? 2 * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+      const pct = Math.round(eased * 100);
+
+      if (preloaderBar) preloaderBar.style.width = `${pct}%`;
+      if (preloaderPct) preloaderPct.textContent = `${pct}%`;
+
+      const step = [...statusSteps].reverse().find((s) => pct >= s.pct);
+      if (step && preloaderStatus) preloaderStatus.textContent = step.text;
+
+      if (progress >= 1) {
+        finishPreloader();
+        return;
       }
-
       rafId = requestAnimationFrame(tick);
+    };
+
+    if (preloaderVideo) {
+      const showVideo = () => preloaderVideo.classList.add('is-playing');
+      preloaderVideo.addEventListener('playing', showVideo, { once: true });
+      preloaderVideo.addEventListener('canplay', showVideo, { once: true });
+      preloaderVideo.currentTime = 0;
+      preloaderVideo.play().then(showVideo).catch(() => {
+        // Graceful fallback: crisp battle-royale-drop.webp continues animating seamlessly
+      });
     }
+
+    rafId = requestAnimationFrame(tick);
   }
 
   const header = document.getElementById('siteHeader');
