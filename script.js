@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (preloader) {
     let introSeen = false;
     try {
-      introSeen = sessionStorage.getItem('rg_intro_seen') === '1';
+      introSeen = sessionStorage.getItem('rg_intro_seen_v2') === '1';
     } catch {}
 
     if (introSeen || document.documentElement.classList.contains('skip-preloader')) {
@@ -27,21 +27,27 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.remove('is-loading');
     } else {
       try {
-        sessionStorage.setItem('rg_intro_seen', '1');
+        sessionStorage.setItem('rg_intro_seen_v2', '1');
       } catch {}
       document.body.classList.add('is-loading');
 
       const statusSteps = [
         { pct: 0, text: 'INITIALIZING DROP SEQUENCE' },
-        { pct: 35, text: 'CALIBRATING HUD' },
-        { pct: 70, text: 'ENTERING BATTLEGROUNDS' },
-        { pct: 95, text: 'READY TO DROP' }
+        { pct: 32, text: 'SYNCHRONIZING VISUALS' },
+        { pct: 68, text: 'ENTERING BATTLEGROUNDS' },
+        { pct: 94, text: 'READY TO DROP' }
       ];
 
       let finished = false;
       let rafId = null;
-      const duration = 4000; // 4-second full-screen clip-1.mp4 loading animation
+      const duration = 4000; // 4-second synchronized clip-1.mp4 + backdrop intro
       const startTime = performance.now();
+
+      const revealHeroSynced = () => {
+        document.querySelectorAll('#home .reveal').forEach((el) => {
+          el.classList.add('is-visible');
+        });
+      };
 
       const finishPreloader = () => {
         if (finished) return;
@@ -52,6 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (preloaderStatus) preloaderStatus.textContent = 'READY TO DROP';
 
         setTimeout(() => {
+          revealHeroSynced();
           preloader.classList.add('is-done');
           document.body.classList.remove('is-loading');
           if (preloaderVideo) {
@@ -65,7 +72,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (finished) return;
         const elapsed = now - startTime;
         const progress = Math.min(1, elapsed / duration);
-        // Smooth ease-in-out curve for cinematic feel
         const eased = progress < 0.5
           ? 2 * progress * progress
           : 1 - Math.pow(-2 * progress + 2, 2) / 2;
@@ -85,8 +91,12 @@ document.addEventListener('DOMContentLoaded', () => {
       };
 
       if (preloaderVideo) {
-        preloaderVideo.play().catch(() => {
-          // Progress animation continues seamlessly even if autoplay is blocked
+        const showVideo = () => preloaderVideo.classList.add('is-playing');
+        preloaderVideo.addEventListener('playing', showVideo, { once: true });
+        preloaderVideo.addEventListener('canplay', showVideo, { once: true });
+        preloaderVideo.currentTime = 0;
+        preloaderVideo.play().then(showVideo).catch(() => {
+          // Graceful fallback: crisp battle-royale-drop.jpg continues animating seamlessly
         });
       }
 
