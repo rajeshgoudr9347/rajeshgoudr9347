@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rajesh Arjun Gound — Gamer | Developer | Tech Enthusiast</title>
+  <meta name="description"
+    content="Personal portfolio of Rajesh Arjun Gound — a passionate software developer, web engineer, and BGMI battle royale enthusiast building clean, modern, and futuristic digital experiences." />
+  <meta name="keywords"
+    content="Rajesh Arjun Gound, developer portfolio, software developer, web developer, BGMI, Battlegrounds Mobile India, tech enthusiast, GitHub, LinkedIn" />
+  <meta name="author" content="Rajesh Arjun Gound" />
+  <meta name="theme-color" content="#060A13" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Rajesh Arjun Gound — Gamer | Developer | Tech Enthusiast" />
+  <meta property="og:description"
+    content="A premium developer portfolio infused with a cinematic BGMI battle royale aesthetic. Explore projects, technical skills, and gaming profile." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/hero-aerial.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rajesh Arjun Gound — Gamer | Developer | Tech Enthusiast" />
+  <meta name="twitter:description"
+    content="Software developer portfolio with a cinematic BGMI battle royale aesthetic." />
+  <meta name="twitter:image" content="assets/hero-aerial.jpg" />
+
+  <!-- Favicon (inline SVG tactical emblem) -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,3 59,18 59,46 32,61 5,46 5,18' fill='%23060A13' stroke='%23F5B942' stroke-width='3'/%3E%3Ctext x='32' y='40' font-family='sans-serif' font-weight='800' font-size='22' text-anchor='middle' fill='%23F5B942'%3ERG%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Structured Data (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Rajesh Arjun Gound",
+    "alternateName": "RG",
+    "description": "Gamer, Developer, and Tech Enthusiast specializing in modern web development, programming, and problem-solving.",
+    "email": "mailto:goudr9347@gmail.com",
+    "sameAs": [
+      "https://github.com/rajeshgoudr9347",
+      "https://www.linkedin.com/in/rajesh-goud-123767388/"
+    ],
+    "knowsAbout": ["Web Development", "JavaScript", "Python", "HTML", "CSS", "SQL", "MongoDB", "Software Engineering"]
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Cinematic Full-Screen BGMI Video Loading Screen -->
+  <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <video class="preloader-clip" id="preloaderVideo" src="assets/clip-1.mp4" muted autoplay loop playsinline
+      preload="auto" poster="assets/hero-aerial.jpg"></video>
+    <div class="preloader-backdrop-tint" aria-hidden="true"></div>
+    <div class="preloader-scanline" aria-hidden="true"></div>
+    <div class="preloader-grid" aria-hidden="true"></div>
+
+    <div class="preloader-hud">
+      <div class="preloader-brand">
+        <div class="preloader-emblem" aria-hidden="true">
+          <span class="preloader-ring"></span>
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+            <polygon points="32,4 57,18 57,46 32,60 7,46 7,18" stroke="#F5B942" stroke-width="2"
+              fill="rgba(6,10,19,0.82)" />
+            <text x="32" y="39" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700"
+              font-size="20" fill="#F8FAFC" letter-spacing="1">RG</text>
+          </svg>
+        </div>
+        <div>
+          <p class="preloader-kicker">DROP ZONE // LOADING</p>
+          <h2 class="preloader-title">RAJESH ARJUN <span class="gold-text">GOUND</span></h2>
+        </div>
+      </div>
+
+      <div class="preloader-bar-wrap">
+        <div class="preloader-bar" id="preloaderBar"></div>
+      </div>
+
+      <div class="preloader-meta">
+        <span id="preloaderStatus">INITIALIZING DROP SEQUENCE</span>
+        <span class="preloader-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="preloaderPct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Ambient Tactical Particle Canvas -->
+  <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Rajesh Arjun Gound Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+            <polygon points="20,2 37,11.5 37,28.5 20,38 3,28.5 3,11.5" stroke="#F5B942" stroke-width="1.8"
+              fill="rgba(245,185,66,0.08)" />
+            <polygon points="20,6.5 33,13.8 33,26.2 20,33.5 7,26.2 7,13.8" stroke="rgba(203,213,225,0.22)"
+              stroke-width="1" />
+            <text x="20" y="25" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700"
+              font-size="13" fill="#F8FAFC" letter-spacing="0.5">RG</text>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">RAJESH ARJUN GOUND</span>
+          <span class="brand-sub">DEV // BGMI</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#gaming" class="nav-link">Gaming</a>
+        <a href="#contact" class="nav-link nav-cta">Contact</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+        aria-controls="navLinks">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="home" aria-label="Hero Introduction">
+      <!-- Layered Cinematic Background -->
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-aerial.jpg" alt="" class="hero-bg-img" fetchpriority="high" />
+        <div class="hero-gradient-overlay"></div>
+        <div class="hero-grid-overlay"></div>
+
+        <!-- Subtle Cloud Mist Drift -->
+        <div class="cloud-layer cloud-layer-1"></div>
+        <div class="cloud-layer cloud-layer-2"></div>
+
+        <!-- Subtle Tactical Flight Path & Aircraft Silhouette -->
+        <div class="flight-corridor">
+          <svg class="flight-path-svg" viewBox="0 0 1440 280" preserveAspectRatio="none">
+            <path d="M -60 220 Q 420 60 900 120 T 1500 50" fill="none" stroke="rgba(245,185,66,0.22)" stroke-width="1.2"
+              stroke-dasharray="6 10" />
+          </svg>
+          <div class="aircraft-marker">
+            <svg viewBox="0 0 64 32" width="44" height="22" fill="none">
+              <path d="M4 17 L22 14 L30 3 L35 3 L33 13 L53 11 L61 15 L53 19 L33 18 L35 28 L30 28 L22 18 L4 17 Z"
+                fill="#F5B942" fill-opacity="0.72" />
+              <path d="M6 17 L0 12 L2 17 L0 22 Z" fill="#F8FAFC" fill-opacity="0.5" />
+            </svg>
+          </div>
+          <!-- Distant subtle descending parachute silhouettes -->
+          <div class="chute chute-1">
+            <svg viewBox="0 0 32 42" width="22" height="29" fill="none">
+              <path d="M3 16 C3 6, 29 6, 29 16 C23 14, 9 14, 3 16 Z" fill="#CBD5E1" fill-opacity="0.55" />
+              <line x1="6" y1="16" x2="16" y2="30" stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="0.9" />
+              <line x1="26" y1="16" x2="16" y2="30" stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="0.9" />
+              <circle cx="16" cy="31" r="1.8" fill="#F5B942" fill-opacity="0.8" />
+              <line x1="16" y1="33" x2="16" y2="39" stroke="#CBD5E1" stroke-opacity="0.65" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div class="chute chute-2">
+            <svg viewBox="0 0 32 42" width="15" height="20" fill="none">
+              <path d="M3 16 C3 6, 29 6, 29 16 C23 14, 9 14, 3 16 Z" fill="#F5B942" fill-opacity="0.5" />
+              <line x1="6" y1="16" x2="16" y2="30" stroke="#CBD5E1" stroke-opacity="0.3" stroke-width="0.9" />
+              <line x1="26" y1="16" x2="16" y2="30" stroke="#CBD5E1" stroke-opacity="0.3" stroke-width="0.9" />
+              <circle cx="16" cy="31" r="1.8" fill="#F8FAFC" fill-opacity="0.7" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Corner HUD Brackets -->
+      <div class="hud-frame" aria-hidden="true">
+        <span class="hud-corner tl"></span>
+        <span class="hud-corner tr"></span>
+        <span class="hud-corner bl"></span>
+        <span class="hud-corner br"></span>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badge reveal">
+          <span class="status-dot"></span>
+          <span>DROP ZONE ACTIVE &middot; SOFTWARE &amp; ESPORTS</span>
+        </div>
+
+        <h1 class="hero-title reveal">
+          RAJESH ARJUN <span class="gold-text">GOUND</span>
+        </h1>
+
+        <p class="hero-tagline reveal">
+          Gamer <span class="sep">|</span> Developer <span class="sep">|</span> Tech Enthusiast
+        </p>
+
+        <p class="hero-summary reveal">
+          Engineering clean, responsive, and high-performance web applications with the precision, strategy, and
+          calm-under-pressure mindset of a battle royale player.
+        </p>
+
+        <div class="hero-actions reveal">
+          <a href="#projects" class="btn btn-primary">
+            <span>Explore My Work</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="#contact" class="btn btn-secondary">
+            <span>Contact Me</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Subtle Social Quick Links -->
+        <div class="hero-socials reveal">
+          <a href="https://github.com/rajeshgoudr9347" target="_blank" rel="noopener noreferrer"
+            aria-label="GitHub Profile">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com/in/rajesh-goud-123767388/" target="_blank" rel="noopener noreferrer"
+            aria-label="LinkedIn Profile">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path
+                d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.26 2.37 4.26 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="mailto:goudr9347@gmail.com" aria-label="Email Rajesh Arjun Gound">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <span>goudr9347@gmail.com</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Telemetry Bar -->
+      <div class="hero-telemetry">
+        <div class="container telemetry-inner">
+          <div class="telemetry-items">
+            <span class="telemetry-item"><strong>MODE:</strong> FULL-STACK &middot; SQUAD</span>
+            <span class="telemetry-item"><strong>STATUS:</strong> AVAILABLE FOR OPPORTUNITIES</span>
+          </div>
+          <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+            <span class="scroll-mouse"></span>
+            <span class="scroll-label">SCROLL</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section class="section about-section" id="about">
+      <div class="section-bg-wrap" aria-hidden="true">
+        <img src="assets/tactical-mountains.jpg" alt="" class="section-bg-img" loading="lazy" />
+        <div class="section-bg-overlay"></div>
+      </div>
+
+      <div class="container relative-z">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 // BRIEFING</span>
+          <h2 class="section-title">About <span class="gold-text">Me</span></h2>
+          <p class="section-subtitle">Precision engineering meets strategic gaming instinct.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p class="lead-text">
+              I&rsquo;m <strong>Rajesh Arjun Gound</strong>, a passionate software developer, creative problem-solver,
+              and dedicated <strong>BGMI (Battlegrounds Mobile India)</strong> enthusiast who loves turning ideas into
+              sleek, functional digital products.
+            </p>
+            <p>
+              Whether I&rsquo;m architecting a responsive web application, debugging complex logic, or calling rotations
+              in the final zone, my approach stays the same: stay calm, analyze the terrain, execute cleanly, and keep
+              improving every single match.
+            </p>
+            <p>
+              I&rsquo;m deeply curious about modern web technologies, clean UI/UX design, databases, and software
+              engineering best practices. I enjoy collaborating with teams, learning new stacks rapidly, and crafting
+              experiences that feel sharp, fast, and memorable.
+            </p>
+
+            <div class="pillar-row">
+              <div class="pillar-card">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>Clean Engineering</h3>
+                  <p>Structured, readable, maintainable code built for speed and responsiveness.</p>
+                </div>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="22" y1="12" x2="18" y2="12" />
+                    <line x1="6" y1="12" x2="2" y2="12" />
+                    <line x1="12" y1="6" x2="12" y2="2" />
+                    <line x1="12" y1="22" x2="12" y2="18" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>Tactical Problem Solving</h3>
+                  <p>Breaking big challenges into focused, high-impact steps under pressure.</p>
+                </div>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                    <path d="M2 17l10 5 10-5" />
+                    <path d="M2 12l10 5 10-5" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>Creative Tech Mindset</h3>
+                  <p>Blending futuristic visual craft with rock-solid usability and accessibility.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tactical Developer Dossier Card -->
+          <aside class="dossier-card tactical-card reveal" aria-label="Developer Profile Summary">
+            <div class="dossier-header">
+              <span class="dossier-tag">OPERATOR // DOSSIER</span>
+              <span class="dossier-status"><span class="status-dot"></span> ACTIVE</span>
+            </div>
+
+            <div class="dossier-identity">
+              <div class="dossier-avatar" aria-hidden="true">
+                <span>RG</span>
+              </div>
+              <div>
+                <h3 class="dossier-name">Rajesh Arjun Gound</h3>
+                <p class="dossier-role">Developer &amp; Tech Enthusiast</p>
+              </div>
+            </div>
+
+            <dl class="dossier-meta">
+              <div class="meta-row">
+                <dt>Core Focus</dt>
+                <dd>Web Dev &amp; Software Engineering</dd>
+              </div>
+              <div class="meta-row">
+                <dt>Interests</dt>
+                <dd>UI/UX, Databases, Gaming Tech</dd>
+              </div>
+              <div class="meta-row">
+                <dt>Gaming Arena</dt>
+                <dd>BGMI (Battle Royale)</dd>
+              </div>
+              <div class="meta-row">
+                <dt>Work Style</dt>
+                <dd>Agile, Detail-Driven, Team First</dd>
+              </div>
+              <div class="meta-row">
+                <dt>Location</dt>
+                <dd>India</dd>
+              </div>
+            </dl>
+
+            <div class="dossier-stats">
+              <div class="stat-box">
+                <span class="stat-val" data-count="100">0</span><span class="stat-suffix">%</span>
+                <span class="stat-lbl">Commitment</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-val" data-count="3">0</span><span class="stat-suffix">+</span>
+                <span class="stat-lbl">Tech Domains</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-val" data-count="24">0</span><span class="stat-suffix">/7</span>
+                <span class="stat-lbl">Curiosity</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS SECTION ==================== -->
+    <section class="section skills-section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">02 // LOADOUT</span>
+          <h2 class="section-title">Technical <span class="gold-text">Skills</span></h2>
+          <p class="section-subtitle">My core toolkit across programming, web development, and databases.</p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter skills by category">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Loadout</button>
+          <button class="filter-btn" data-filter="programming" role="tab" aria-selected="false">Programming</button>
+          <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web Development</button>
+          <button class="filter-btn" data-filter="database" role="tab" aria-selected="false">Database &amp;
+            Tools</button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <!-- Programming -->
+          <article class="skill-card tactical-card reveal" data-category="programming">
+            <div class="skill-top">
+              <span class="skill-tier">LANG</span>
+              <span class="skill-pct">85%</span>
+            </div>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" />
+                <path d="M12 22V12" />
+                <path d="M21 7l-9 5-9-5" />
+              </svg>
+            </div>
+            <h3 class="skill-name">Python</h3>
+            <p class="skill-desc">Clean scripting, problem-solving, automation, and algorithmic foundations.</p>
+            <div class="skill-bar"><span style="--target: 85%;"></span></div>
+          </article>
+
+          <article class="skill-card tactical-card reveal" data-category="programming">
+            <div class="skill-top">
+              <span class="skill-tier">LANG</span>
+              <span class="skill-pct">88%</span>
+            </div>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <h3 class="skill-name">JavaScript (ES6+)</h3>
+            <p class="skill-desc">Modern async logic, DOM manipulation, interactivity, and API integration.</p>
+            <div class="skill-bar"><span style="--target: 88%;"></span></div>
+          </article>
+
+          <article class="skill-card tactical-card reveal" data-category="programming">
+            <div class="skill-top">
+              <span class="skill-tier">LANG</span>
+              <span class="skill-pct">80%</span>
+            </div>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M8 12h8" />
+                <path d="M12 8v8" />
+              </svg>
+            </div>
+            <h3 class="skill-name">Java</h3>
+            <p class="skill-desc">Object-oriented design, data structures, and robust backend concepts.</p>
+            <div class="skill-bar"><span style="--target: 80%;"></span></div>
+          </article>
+
+          <article class="skill-card tactical-card reveal" data-category="programming">
+            <div class="skill-top">
+              <span class="skill-tier">LANG</span>
+              <span class="skill-pct">78%</span>
+            </div>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+                <path d="M12 8v8" />
+                <path d="M8 12h8" />
+              </svg>
+            </div>
+            <h3 class="skill-name">C / C++</h3>
+            <p class="skill-desc">Core programming logic, memory awareness, and competitive coding basics.</p>
+            <div class="skill-bar"><span style="--target: 78%;"></span></div>
+          </article>
+
+          <!-- Web Development -->
+          <article class="skill-card tactical-card reveal" data-category="web">
+            <div class="skill-top">
+              <span class="skill-tier">WEB</span>
+              <span class="skill-pct">94%</span>
+            </div>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 3l1.5 16L12 21l6.5-2L20 3H4z" />
+                <path d="M8 8h8l-.5 4H9l.3 3 2.7.9 2.7-.9.2-2" />
+              </svg>
+            </div>
+            <h3 class="skill-name">HTML5</h3>
+            <p class="skill-desc">Semantic markup, SEO-ready structure, and accessible web layouts.</p>
+            <div class="skill-bar"><span style="--target: 94%;"></span></div>
+          </article>
+
+          <article class="skill-card tactical-card reveal" data-category="web">
+            <div class="skill-top">
+              <span class="skill-tier">WEB</span>
+              <span class="skill-pct">92%</span>
+            </div>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18" />
+                <path d="M9 21V9" />
+              </svg>
+            </div>
+            <h3 class="skill-name">CSS3 &amp; Responsive UI</h3>
+            <p class="skill-desc">Flexbox, Grid, fluid typography, glassmorphism, and 60fps animations.</p>
+            <div class="skill-bar"><span style="--target: 92%;"></span></div>
+          </article>
+
+          <article class="skill-card tactical-card reveal" data-category="web">
+            <div class="skill-top">
+              <span class="skill-tier">WEB</span>
+              <span class="skill-pct">82%</span>
+            </div>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="2.5" />
+                <ellipse cx="12" cy="12" rx="10" ry="4" />
+                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
+                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
+              </svg>
+            </div>
+            <h3 class="skill-name">React.js</h3>
+            <p class="skill-desc">Reusable components, state management, and modern single-page apps.</p>
+            <div class="skill-bar"><span style="--target: 82%;"></span></div>
+          </article>
+
+          <article class="skill-card tactical-card reveal" data-category="web">
+            <div class="skill-top">
+              <span class="skill-tier">WEB</span>
+              <span class="skill-pct">76%</span>
+            </div>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+              </svg>
+            </div>
+            <h3 class="skill-name">Node.js &amp; REST APIs</h3>
+            <p class="skill-desc">Server-side JavaScript, routing, JSON APIs, and full-stack workflows.</p>
+            <div class="skill-bar"><span style="--target: 76%;"></span></div>
+          </article>
+
+          <!-- Database & Tools -->
+          <article class="skill-card tactical-card reveal" data-category="database">
+            <div class="skill-top">
+              <span class="skill-tier">DATA</span>
+              <span class="skill-pct">84%</span>
+            </div>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+              </svg>
+            </div>
+            <h3 class="skill-name">SQL &amp; MySQL</h3>
+            <p class="skill-desc">Relational schema design, joins, queries, and structured data management.</p>
+            <div class="skill-bar"><span style="--target: 84%;"></span></div>
+          </article>
+
+          <article class="skill-card tactical-card reveal" data-category="database">
+            <div class="skill-top">
+              <span class="skill-tier">DATA</span>
+              <span class="skill-pct">78%</span>
+            </div>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2C9 6 7 9.5 7 13a5 5 0 0 0 10 0c0-3.5-2-7-5-11z" />
+                <line x1="12" y1="18" x2="12" y2="22" />
+              </svg>
+            </div>
+            <h3 class="skill-name">MongoDB</h3>
+            <p class="skill-desc">Flexible NoSQL document modeling, CRUD operations, and Atlas workflows.</p>
+            <div class="skill-bar"><span style="--target: 78%;"></span></div>
+          </article>
+
+          <article class="skill-card tactical-card reveal" data-category="database">
+            <div class="skill-top">
+              <span class="skill-tier">TOOL</span>
+              <span class="skill-pct">88%</span>
+            </div>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="18" cy="18" r="3" />
+                <circle cx="6" cy="6" r="3" />
+                <path d="M6 21V9a9 9 0 0 0 9 9" />
+              </svg>
+            </div>
+            <h3 class="skill-name">Git &amp; GitHub</h3>
+            <p class="skill-desc">Version control, branching, pull requests, and collaborative development.</p>
+            <div class="skill-bar"><span style="--target: 88%;"></span></div>
+          </article>
+
+          <article class="skill-card tactical-card reveal" data-category="database">
+            <div class="skill-top">
+              <span class="skill-tier">TOOL</span>
+              <span class="skill-pct">90%</span>
+            </div>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+            </div>
+            <h3 class="skill-name">VS Code &amp; DevTools</h3>
+            <p class="skill-desc">Efficient debugging, performance profiling, and clean developer workflows.</p>
+            <div class="skill-bar"><span style="--target: 90%;"></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS SECTION ==================== -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">03 // MISSIONS</span>
+          <h2 class="section-title">Featured <span class="gold-text">Projects</span></h2>
+          <p class="section-subtitle">Selected builds combining clean software architecture with futuristic visual
+            design.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card tactical-card reveal">
+            <div class="project-preview preview-1">
+              <div class="preview-grid"></div>
+              <div class="preview-graphic">
+                <span class="preview-badge">01 // WEB APP</span>
+                <div class="mini-hud">
+                  <div class="mini-ring"></div>
+                  <div class="mini-bars"><span></span><span></span><span></span><span></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-type">Full-Stack Concept</span>
+                <span class="project-year">2026</span>
+              </div>
+              <h3 class="project-title">BGMI Squad Stats &amp; Tracker</h3>
+              <p class="project-desc">
+                A responsive squad dashboard to log match outcomes, map drops, finish counts, and survival consistency
+                with clean visual analytics and dark tactical UI.
+              </p>
+              <ul class="tech-tags" aria-label="Technologies used">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>Chart UI</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/rajeshgoudr9347" target="_blank" rel="noopener noreferrer"
+                  class="project-link">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+                  </svg>
+                  <span>View on GitHub</span>
+                </a>
+                <a href="#gaming" class="project-link subtle">
+                  <span>Gaming Section</span>
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card tactical-card reveal">
+            <div class="project-preview preview-2">
+              <div class="preview-grid"></div>
+              <div class="preview-graphic">
+                <span class="preview-badge">02 // PORTFOLIO</span>
+                <div class="mini-window">
+                  <div class="mini-dots"><i></i><i></i><i></i></div>
+                  <div class="mini-line w-80"></div>
+                  <div class="mini-line w-55 gold"></div>
+                  <div class="mini-line w-65"></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-type">Frontend Design</span>
+                <span class="project-year">2026</span>
+              </div>
+              <h3 class="project-title">Tactical Developer Portfolio</h3>
+              <p class="project-desc">
+                A cinematic, SEO-friendly personal website merging a clean software engineering identity with subtle
+                BGMI battle royale visuals, parallax motion, and responsive layouts.
+              </p>
+              <ul class="tech-tags" aria-label="Technologies used">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>SEO</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/rajeshgoudr9347" target="_blank" rel="noopener noreferrer"
+                  class="project-link">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+                  </svg>
+                  <span>View on GitHub</span>
+                </a>
+                <a href="#home" class="project-link subtle">
+                  <span>Live Right Here</span>
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card tactical-card reveal">
+            <div class="project-preview preview-3">
+              <div class="preview-grid"></div>
+              <div class="preview-graphic">
+                <span class="preview-badge">03 // FULL-STACK</span>
+                <div class="mini-cards">
+                  <div class="mini-card"></div>
+                  <div class="mini-card active"></div>
+                  <div class="mini-card"></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-type">Productivity App</span>
+                <span class="project-year">2025</span>
+              </div>
+              <h3 class="project-title">Task Command &amp; Workflow Board</h3>
+              <p class="project-desc">
+                A structured mission-style task manager supporting priority tiers, status filtering, and persistent
+                database storage to keep development sprints organized.
+              </p>
+              <ul class="tech-tags" aria-label="Technologies used">
+                <li>React</li>
+                <li>Node.js</li>
+                <li>MongoDB</li>
+                <li>REST API</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/rajeshgoudr9347" target="_blank" rel="noopener noreferrer"
+                  class="project-link">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+                  </svg>
+                  <span>View on GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card tactical-card reveal">
+            <div class="project-preview preview-4">
+              <div class="preview-grid"></div>
+              <div class="preview-graphic">
+                <span class="preview-badge">04 // DATABASE</span>
+                <div class="mini-db">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-type">Data &amp; Backend</span>
+                <span class="project-year">2025</span>
+              </div>
+              <h3 class="project-title">Smart Student &amp; Resource Hub</h3>
+              <p class="project-desc">
+                A clean relational portal built with SQL queries and modular backend endpoints for managing records,
+                search filters, and fast structured lookups.
+              </p>
+              <ul class="tech-tags" aria-label="Technologies used">
+                <li>Python</li>
+                <li>SQL</li>
+                <li>MySQL</li>
+                <li>Web UI</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/rajeshgoudr9347" target="_blank" rel="noopener noreferrer"
+                  class="project-link">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+                  </svg>
+                  <span>View on GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="projects-cta reveal">
+          <a href="https://github.com/rajeshgoudr9347" target="_blank" rel="noopener noreferrer"
+            class="btn btn-secondary">
+            <span>Explore More Repositories on GitHub</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAMING SECTION (BGMI) ==================== -->
+    <section class="section gaming-section" id="gaming">
+      <div class="section-bg-wrap" aria-hidden="true">
+        <img src="assets/battle-royale-drop.jpg" alt="" class="section-bg-img gaming-bg-img" loading="lazy" />
+        <div class="gaming-overlay"></div>
+      </div>
+
+      <div class="container relative-z">
+        <div class="section-header reveal">
+          <span class="section-kicker">04 // BATTLEGROUNDS</span>
+          <h2 class="section-title">BGMI <span class="gold-text">Gaming Profile</span></h2>
+          <p class="section-subtitle">Where strategy, reflexes, and squad synergy sharpen the same mindset I bring to
+            code.</p>
+        </div>
+
+        <div class="gaming-grid">
+          <!-- Operator Profile Card -->
+          <div class="operator-card tactical-card reveal">
+            <div class="operator-top">
+              <div>
+                <span class="operator-label">BATTLE ROYALE ARENA</span>
+                <h3 class="operator-title">RAJESH ARJUN GOUND</h3>
+                <p class="operator-sub">BGMI Enthusiast &middot; Tactical Squad Player</p>
+              </div>
+              <div class="radar-widget" aria-hidden="true">
+                <span class="radar-ring r1"></span>
+                <span class="radar-ring r2"></span>
+                <span class="radar-sweep"></span>
+                <span class="radar-blip b1"></span>
+                <span class="radar-blip b2"></span>
+                <span class="radar-core"></span>
+              </div>
+            </div>
+
+            <div class="loadout-grid">
+              <div class="loadout-item">
+                <span class="lo-label">FAVORITE MAP</span>
+                <strong class="lo-value">Erangel</strong>
+              </div>
+              <div class="loadout-item">
+                <span class="lo-label">PLAYSTYLE</span>
+                <strong class="lo-value">Tactical &amp; Clutch</strong>
+              </div>
+              <div class="loadout-item">
+                <span class="lo-label">SQUAD ROLE</span>
+                <strong class="lo-value">Strategist / Support</strong>
+              </div>
+              <div class="loadout-item">
+                <span class="lo-label">SIGNATURE VIBE</span>
+                <strong class="lo-value">M416 &middot; DMR</strong>
+              </div>
+            </div>
+
+            <div class="gaming-traits">
+              <div class="trait">
+                <span class="trait-head">Zone Rotation</span>
+                <div class="trait-bar"><span style="--target: 92%;"></span></div>
+              </div>
+              <div class="trait">
+                <span class="trait-head">Squad Communication</span>
+                <div class="trait-bar"><span style="--target: 95%;"></span></div>
+              </div>
+              <div class="trait">
+                <span class="trait-head">Map Awareness</span>
+                <div class="trait-bar"><span style="--target: 90%;"></span></div>
+              </div>
+              <div class="trait">
+                <span class="trait-head">Calm Under Pressure</span>
+                <div class="trait-bar"><span style="--target: 88%;"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cinematic Drop Clips (User Uploaded) -->
+          <div class="gaming-side reveal">
+            <div class="mindset-card tactical-card">
+              <h3 class="card-heading">How Gaming Fuels My Engineering</h3>
+              <ul class="mindset-list">
+                <li>
+                  <span class="bullet-num">01</span>
+                  <div>
+                    <strong>Split-Second Decisions</strong>
+                    <p>Rapidly evaluating trade-offs and staying composed when bugs or deadlines hit.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="bullet-num">02</span>
+                  <div>
+                    <strong>Clear Team Comms</strong>
+                    <p>Concise callouts in a squad translate directly to effective collaboration in code reviews.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="bullet-num">03</span>
+                  <div>
+                    <strong>Iterative Mastery</strong>
+                    <p>Every match is a feedback loop &mdash; review, adapt, optimize, and drop stronger next time.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="clips-grid">
+              <figure class="clip-card tactical-card">
+                <video src="assets/clip-1.mp4" autoplay muted loop playsinline controls preload="metadata"
+                  aria-label="BGMI atmospheric highlight clip 1"></video>
+                <figcaption>
+                  <span>DROP ZONE &middot; CLIP 01</span>
+                  <span class="clip-badge">HIGHLIGHT</span>
+                </figcaption>
+              </figure>
+              <figure class="clip-card tactical-card">
+                <video src="assets/clip-2.mp4" autoplay muted loop playsinline controls preload="metadata"
+                  aria-label="BGMI atmospheric highlight clip 2"></video>
+                <figcaption>
+                  <span>FLIGHT PATH &middot; CLIP 02</span>
+                  <span class="clip-badge">HIGHLIGHT</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">05 // COMMS CHANNEL</span>
+          <h2 class="section-title">Contact <span class="gold-text">Me</span></h2>
+          <p class="section-subtitle">Let&rsquo;s build something remarkable together &mdash; or drop into a squad
+            match.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-links-col reveal">
+            <p class="contact-intro">
+              Open to developer opportunities, freelance web projects, collaborations, and tech conversations. Reach out
+              through any channel below:
+            </p>
+
+            <a href="https://github.com/rajeshgoudr9347" target="_blank" rel="noopener noreferrer"
+              class="contact-card tactical-card">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                  <path
+                    d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+                </svg>
+              </span>
+              <span class="contact-info">
+                <strong>GitHub</strong>
+                <span>github.com/rajeshgoudr9347</span>
+              </span>
+              <span class="contact-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/rajesh-goud-123767388/" target="_blank" rel="noopener noreferrer"
+              class="contact-card tactical-card">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                  <path
+                    d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.26 2.37 4.26 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z" />
+                </svg>
+              </span>
+              <span class="contact-info">
+                <strong>LinkedIn</strong>
+                <span>linkedin.com/in/rajesh-goud-123767388</span>
+              </span>
+              <span class="contact-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+
+            <div class="contact-card tactical-card email-card">
+              <a href="mailto:goudr9347@gmail.com" class="email-main-link">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                </span>
+                <span class="contact-info">
+                  <strong>Email</strong>
+                  <span>goudr9347@gmail.com</span>
+                </span>
+              </a>
+              <button type="button" class="copy-btn" id="copyEmailBtn" data-email="goudr9347@gmail.com"
+                aria-label="Copy email address">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Contact Form (mailto composer) -->
+          <form class="contact-form tactical-card reveal" id="contactForm" novalidate>
+            <h3 class="form-title">Send a Direct Dispatch</h3>
+            <p class="form-sub">Opens your default email client pre-addressed to <strong>goudr9347@gmail.com</strong>.
+            </p>
+
+            <div class="form-row">
+              <label for="senderName">Your Name</label>
+              <input type="text" id="senderName" name="name" placeholder="Enter your name" required />
+            </div>
+
+            <div class="form-row">
+              <label for="senderEmail">Your Email</label>
+              <input type="email" id="senderEmail" name="email" placeholder="you@example.com" required />
+            </div>
+
+            <div class="form-row">
+              <label for="senderSubject">Subject</label>
+              <input type="text" id="senderSubject" name="subject" placeholder="Project Collaboration / Opportunity"
+                required />
+            </div>
+
+            <div class="form-row">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" name="message" rows="4"
+                placeholder="Tell me about your idea, role, or project..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              <span>Launch Message</span>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">RAJESH ARJUN <span class="gold-text">GOUND</span></span>
+        <p class="footer-tagline">Gamer | Developer | Tech Enthusiast</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#gaming">Gaming</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="footer-socials">
+        <a href="https://github.com/rajeshgoudr9347" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/rajesh-goud-123767388/" target="_blank" rel="noopener noreferrer"
+          aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+            <path
+              d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.26 2.37 4.26 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z" />
+          </svg>
+        </a>
+        <a href="mailto:goudr9347@gmail.com" aria-label="Email Rajesh Arjun Gound">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="yearNow">2026</span> Rajesh Arjun Gound. Built with precision &amp; battle royale spirit.</p>
+      <a href="#home" class="back-top" aria-label="Back to top">
+        <span>TOP</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="18 15 12 9 6 15" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+
+</html>

@@ -12,7 +12,8 @@
 
 <!-- Quick Action Badges -->
 <p align="center">
-  <a href="mailto:goudr9347@gmail.com"><img src="https://img.shields.io/badge/Email-F5B942?style=for-the-badge&logo=gmail&logoColor=060A13" alt="Email" /></a>
+  <a href="https://rajeshgoudr9347.github.io/rajeshgoudr9347/"><img src="https://img.shields.io/badge/Live%20Portfolio-F5B942?style=for-the-badge&logo=googlechrome&logoColor=060A13" alt="Live Portfolio" /></a>
+  <a href="mailto:goudr9347@gmail.com"><img src="https://img.shields.io/badge/Email-0B1221?style=for-the-badge&logo=gmail&logoColor=F5B942" alt="Email" /></a>
   <a href="https://www.linkedin.com/in/rajesh-goud-123767388/"><img src="https://img.shields.io/badge/LinkedIn-0B1221?style=for-the-badge&logo=linkedin&logoColor=F5B942" alt="LinkedIn" /></a>
   <a href="https://github.com/rajeshgoudr9347"><img src="https://img.shields.io/badge/GitHub-0B1221?style=for-the-badge&logo=github&logoColor=F5B942" alt="GitHub" /></a>
 </p>
